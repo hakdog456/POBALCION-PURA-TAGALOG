@@ -1,9 +1,342 @@
-.mapCon{
-  border: solid 1px pink;
-  width: 100%;
-  height: 90vh;
+/* CSS RESET */
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-.fireBaseTesting{
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+
+
+
+
+/* DOCUMENT*/
+#root{
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, Helvetica, sans-serif;
+  width: 100vw;
+  height: 100vh;
+  /* background: #F8FEFD; */
+  /* border: solid violet 2px; */
+}
+
+
+/* NAVBAR DIVISION */
+.navBarDivision{
+  display: flex;
+  background: white;
+  height: 85px;
+  width: 100%;
+  flex-grow: 0;
+  position: fixed;
+  bottom: 0;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: -2px 0px 4px 0px rgba(0, 0, 0, 0.50);
+  z-index: 3;
+  /* padding-bottom: 5px; */
+}
+
+.navBarDivision svg{
+  width: 30px;
+  height: auto;
+}
+
+.mapsIconCon, .homeIconCon, .contactsIconCon{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes circleIntro {
+  from{
+    transform: scale(.7);
+    opacity: 0;
+  }
+  to{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.circleBg{
+  animation: circleIntro .3s ease;
+  position: absolute;
+  width: 61px;
+  height: 61px;
+  border-radius: 100%;
+  background: #5FE9BE;
+  z-index: -1;
+  box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.40);
+  transition: .2s;
+}
+
+.activeIcon path{
+  transition: .2s;
+  fill: white;
+}
+
+.activeIcon2 path{
+  transition: .2s;
+  stroke: white;
+}
+
+.activeIcon, .activeIcon2{
+}
+
+
+
+
+
+
+/* MAIN CONTENT DIVISION */
+.mainContent{
+  flex-grow: 1;
+  margin-bottom: 85px;
+}
+
+
+/* HOME */
+.homeView{
+  display: flex;
+  background: white;
+  /* border: solid 5px pink; */
+  width: 100%;
+  height: 100%;
+}
+
+
+/* MAPS */
+/* removing close button on info window */
+.gm-ui-hover-effect {
+  display: none !important;
+}
+
+.mapView{
+  /* display: none; */
+  /* border: solid 1px pink; */
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.centerDot{
+  width: 10px;
+  height: 10px;
+  background: red;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  border-radius: 50%;
+}
+
+.confirmLocationBtn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 40px;
+  background: #E982BC;
+  color: white;
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  border-radius: 7px;
   
+}
+
+.directions{
+  margin-top: 5px;
+  margin-right: 5px;
+  padding-left: 3%;
+  padding-right: 3%;
+  padding-bottom: 3%;
+  display:flex;
+  flex-direction: column;
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: lightslategray;
+  width: 50%;
+  color: white;
+  font-size: 10px;
+}
+
+.directions p{
+  margin: 0.5%;
+}
+
+.directions li{
+  cursor: pointer;
+}
+
+@keyframes slideUp {
+  from{
+    bottom: -200px;
+  }
+  to{
+    bottom: 0px;
+  }
+}
+
+.bottomDrawer{
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px 10px 0px 0px ;
+  border: solid 1px pink;
+  height: 37vh;
+  width: 100%;
+  position: fixed; 
+  bottom: 0px;
+  background: white;
+  animation-name: slideUp;
+  animation-timing-function: ease;
+  animation-duration: 0.3s;
+}
+
+/* CONTACTS LIST VIEW */
+.contactsListView{
+  width: 100%;
+  height: 100%;
+  border: solid green 2px;
+  position: relative;
+}
+
+.addBtn{
+  position: fixed;
+  width: 52px;
+  height: 52px;
+  background: #E982BC;
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 31px;
+  bottom: 15%;
+  right: 3%;
+}
+
+
+
+
+
+
+/* ADD CONTACT DRAWER */
+.addContactDrawer{
+  background-color: #F8FEFD;
+  position: fixed;
+  height: calc(100vh - 85px);
+  width: 100vw;
+  border: solid 2px violet;
+  animation-name: slideLeft;
+  animation-duration: 0.3s;
+  overflow-y: scroll;
+}
+
+@keyframes slideLeft {
+  from {right: -100%}
+  to {right: 0%}
+}
+
+.addContactHeading{
+  display: flex;
+}
+
+.doubleQuestion{
+  display: flex;
+}
+
+.form{
+  display: flex;
+  /* justify-content: center; */
+  align-items: center;
+  flex-direction: column;
+  border: 1px solid red;
+}
+
+.answerInput{
+  width: 100%;
+}
+
+.question, .remarks{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.addContactMapCon, .addContRemarksCon{
+  border: 1px solid blue;
+  width: 100%;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* substitute for map image snip  */
+.mapFill{
+  background: pink;
+  height: 100%;
+}
+
+.editLocBtn, .addRemarksBtn{
+  width: 100%;
+}
+
+.addContRemarksList{
+  width: 100%;
+  height: 100%;
 }
