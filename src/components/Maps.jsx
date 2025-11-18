@@ -297,12 +297,13 @@ function MapChild(props){
 
   // HOOKS
   const [contactDirection, setContactDirection] = useState(props.contactDirection)
+  // const [captureLocationMode, setCaptureLocationMode] = useState(false)
+  
 
   useEffect(() => {
     setContactDirection(props.contactDirection)
     }, [props.contactDirection]
   )
-  const [captureLocationMode, setCaptureLocationMode] = useState(true)
   const [viewState, setViewState] = useState({
     latitude: 15.5339,   // Manila
     longitude: 120.5999,
@@ -327,7 +328,7 @@ function MapChild(props){
           >
 
             {/* If Capture Location mode is off */}
-            {!captureLocationMode && (
+            {!props.captureLocationMode && (
               <>
                 <Markers trigger={props.trigger} contactList={props.contactList} ></Markers>
                 <Directions setContactDirection={props.setContactDirection} contactDirection={contactDirection} ></Directions>
@@ -335,7 +336,7 @@ function MapChild(props){
             )}
 
             {/* If Capture Location mode is on */}
-            {captureLocationMode && (
+            {props.captureLocationMode && (
               <>
                 <CenterListener setViewState={setViewState} ></CenterListener>
                 <div className="centerDot" ></div>
@@ -418,12 +419,14 @@ function Maps(props) {
         
         <MapChild 
         // contactList={contactList} 
-        setContactDirection={setContactDirection} 
-        contactDirection={contactDirection} 
-        trigger={handleTrigger} 
-        contactList={props.contactList} 
-        setShowAddContactView={props.setShowAddContactView}
-        setMapLocation={props.setMapLocation}
+          setContactDirection={setContactDirection} 
+          contactDirection={contactDirection} 
+          trigger={handleTrigger} 
+          contactList={props.contactList} 
+          setShowAddContactView={props.setShowAddContactView}
+          setMapLocation={props.setMapLocation}
+          captureLocationMode={props.captureLocationMode}
+          setCaptureLocationMode={props.setCaptureLocationMode}
         ></MapChild>
         
         {/* Bottom Drawer */}
